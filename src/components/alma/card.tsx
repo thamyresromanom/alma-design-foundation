@@ -10,7 +10,7 @@ export function Card({ className, variant = "plain", ...props }: CardProps) {
   return (
     <div
       className={cn(
-        "rounded-2xl p-base",
+        "rounded-card p-base",
         variant === "plain" && "bg-surface shadow-soft",
         variant === "outlined" && "border border-border bg-background",
         className,

@@ -37,5 +37,5 @@ export function ScreenContainer({
 }
 
 export function Section({ className, ...props }: ComponentProps<"section">) {
-  return <section className={cn("mb-8 flex flex-col gap-4", className)} {...props} />;
+  return <section className={cn("mb-12 flex flex-col gap-4", className)} {...props} />;
 }

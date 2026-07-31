@@ -46,6 +46,10 @@
   --radius-xl: var(--radius);
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 16px);
+  --radius-card: 24px;
+
+  --animate-breathe: breathe 7s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
 
   --spacing-base: var(--space-base);
   --spacing-screen: var(--space-base);
