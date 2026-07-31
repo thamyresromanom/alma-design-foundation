@@ -46,6 +46,10 @@
   --radius-xl: var(--radius);
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 16px);
+  --radius-card: 24px;
+
+  --animate-breathe: breathe 7s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
 
   --spacing-base: var(--space-base);
   --spacing-screen: var(--space-base);
@@ -76,6 +80,19 @@
   --shadow-soft: 0 1px 2px color-mix(in oklab, var(--foreground) 4%, transparent);
   --shadow-lifted: 0 6px 20px -12px color-mix(in oklab, var(--foreground) 14%, transparent);
 }
+
+/* Respiração quase imperceptível — usada apenas no ritual do dia. */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.015);
+  }
+}
+
+
 
 @layer base {
   * {
