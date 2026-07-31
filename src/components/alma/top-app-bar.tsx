@@ -2,11 +2,11 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export type TopAppBarProps = {
-  title?: string;
-  subtitle?: string;
-  leading?: ReactNode;
-  trailing?: ReactNode;
-  className?: string;
+  title?: string | undefined;
+  subtitle?: string | undefined;
+  leading?: ReactNode | undefined;
+  trailing?: ReactNode | undefined;
+  className?: string | undefined;
 };
 
 export function TopAppBar({

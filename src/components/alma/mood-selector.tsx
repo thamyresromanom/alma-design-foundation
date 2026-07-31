@@ -13,12 +13,12 @@ export const defaultMoodOptions: MoodOption[] = [
 ];
 
 export type MoodSelectorProps = {
-  options?: MoodOption[];
-  value?: string;
-  defaultValue?: string;
-  onChange?: (value: string) => void;
-  className?: string;
-  "aria-label"?: string;
+  options?: MoodOption[] | undefined;
+  value?: string | undefined;
+  defaultValue?: string | undefined;
+  onChange?: ((value: string) => void) | undefined;
+  className?: string | undefined;
+  "aria-label"?: string | undefined;
 };
 
 export function MoodSelector({

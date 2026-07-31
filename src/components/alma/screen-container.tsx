@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
  * Garante largura mobile, respiro lateral e espaço para a navegação inferior.
  */
 export type ScreenContainerProps = ComponentProps<"main"> & {
-  topBar?: ReactNode;
-  bottomBar?: ReactNode;
+  topBar?: ReactNode | undefined;
+  bottomBar?: ReactNode | undefined;
 };
 
 export function ScreenContainer({

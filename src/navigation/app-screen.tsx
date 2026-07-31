@@ -4,11 +4,11 @@ import { TopAppBar } from "@/components/alma/top-app-bar";
 import { BottomNavigation } from "./bottom-navigation";
 
 export type AppScreenProps = {
-  title?: string;
-  subtitle?: string;
-  trailing?: ReactNode;
-  children?: ReactNode;
-  className?: string;
+  title?: string | undefined;
+  subtitle?: string | undefined;
+  trailing?: ReactNode | undefined;
+  children?: ReactNode | undefined;
+  className?: string | undefined;
 };
 
 /**
