@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DesignSystemRouteImport } from './routes/design-system'
 import { Route as DiarioRouteImport } from './routes/diario'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as RitualRouteImport } from './routes/ritual'
@@ -17,6 +18,11 @@ import { Route as RitualRouteImport } from './routes/ritual'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesignSystemRoute = DesignSystemRouteImport.update({
+  id: '/design-system',
+  path: '/design-system',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DiarioRoute = DiarioRouteImport.update({
@@ -37,12 +43,14 @@ const RitualRoute = RitualRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/design-system': typeof DesignSystemRoute
   '/diario': typeof DiarioRoute
   '/perfil': typeof PerfilRoute
   '/ritual': typeof RitualRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/design-system': typeof DesignSystemRoute
   '/diario': typeof DiarioRoute
   '/perfil': typeof PerfilRoute
   '/ritual': typeof RitualRoute
@@ -50,20 +58,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/design-system': typeof DesignSystemRoute
   '/diario': typeof DiarioRoute
   '/perfil': typeof PerfilRoute
   '/ritual': typeof RitualRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/diario' | '/perfil' | '/ritual'
+  fullPaths: '/' | '/design-system' | '/diario' | '/perfil' | '/ritual'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/diario' | '/perfil' | '/ritual'
-  id: '__root__' | '/' | '/diario' | '/perfil' | '/ritual'
+  to: '/' | '/design-system' | '/diario' | '/perfil' | '/ritual'
+  id: '__root__' | '/' | '/design-system' | '/diario' | '/perfil' | '/ritual'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DesignSystemRoute: typeof DesignSystemRoute
   DiarioRoute: typeof DiarioRoute
   PerfilRoute: typeof PerfilRoute
   RitualRoute: typeof RitualRoute
@@ -76,6 +86,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/design-system': {
+      id: '/design-system'
+      path: '/design-system'
+      fullPath: '/design-system'
+      preLoaderRoute: typeof DesignSystemRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/diario': {
@@ -104,6 +121,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DesignSystemRoute: DesignSystemRoute,
   DiarioRoute: DiarioRoute,
   PerfilRoute: PerfilRoute,
   RitualRoute: RitualRoute,
@@ -111,3 +129,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
