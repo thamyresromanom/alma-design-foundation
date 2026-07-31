@@ -81,6 +81,19 @@
   --shadow-lifted: 0 6px 20px -12px color-mix(in oklab, var(--foreground) 14%, transparent);
 }
 
+/* Respiração quase imperceptível — usada apenas no ritual do dia. */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.015);
+  }
+}
+
+
+
 @layer base {
   * {
     border-color: var(--color-border);
