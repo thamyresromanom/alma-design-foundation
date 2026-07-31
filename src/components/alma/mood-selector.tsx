@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
-export type MoodOption = { value: string; label: string };
+export type MoodOption = { value: string; label: string; emoji: string };
 
-/** Escala neutra de estados — pode ser substituída via prop `options`. */
+/** Escala emocional do ALMA — acolhedora, sem julgamento. */
 export const defaultMoodOptions: MoodOption[] = [
-  { value: "1", label: "Muito baixo" },
-  { value: "2", label: "Baixo" },
-  { value: "3", label: "Neutro" },
-  { value: "4", label: "Bom" },
-  { value: "5", label: "Muito bom" },
+  { value: "1", label: "Muito difícil", emoji: "😔" },
+  { value: "2", label: "Um pouco difícil", emoji: "😕" },
+  { value: "3", label: "Neutra", emoji: "😐" },
+  { value: "4", label: "Bem", emoji: "🙂" },
+  { value: "5", label: "Leve", emoji: "😄" },
 ];
 
 export type MoodSelectorProps = {
@@ -27,7 +27,7 @@ export function MoodSelector({
   defaultValue,
   onChange,
   className,
-  "aria-label": ariaLabel = "Seletor de estado",
+  "aria-label": ariaLabel = "Como a Senhora chega hoje?",
 }: MoodSelectorProps) {
   const [internal, setInternal] = useState<string | undefined>(defaultValue);
   const selected = value ?? internal;
@@ -37,12 +37,17 @@ export function MoodSelector({
     onChange?.(next);
   };
 
+  const selectedLabel = options.find((option) => option.value === selected)?.label;
+
   return (
-    <div role="radiogroup" aria-label={ariaLabel} className={cn("flex flex-col gap-3", className)}>
-      <div className="flex items-center justify-between gap-2">
-        {options.map((option, index) => {
+    <div
+      role="radiogroup"
+      aria-label={ariaLabel}
+      className={cn("flex flex-col gap-4", className)}
+    >
+      <div className="flex items-center justify-between gap-1">
+        {options.map((option) => {
           const isSelected = selected === option.value;
-          const scale = 0.72 + index * 0.07;
           return (
             <button
               key={option.value}
@@ -52,25 +57,24 @@ export function MoodSelector({
               aria-label={option.label}
               onClick={() => select(option.value)}
               className={cn(
-                "flex h-14 flex-1 items-center justify-center rounded-xl border transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+                "flex size-[58px] items-center justify-center rounded-full text-[26px] leading-none transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                 isSelected
-                  ? "border-primary bg-primary/12"
-                  : "border-border bg-surface hover:bg-background-secondary",
+                  ? "scale-110 bg-primary/18 opacity-100"
+                  : "scale-100 bg-surface/70 opacity-55 hover:opacity-80",
               )}
             >
-              <span
-                className={cn(
-                  "block rounded-full transition-colors duration-200",
-                  isSelected ? "bg-primary" : "bg-muted-foreground/35",
-                )}
-                style={{ width: `${scale * 22}px`, height: `${scale * 22}px` }}
-              />
+              <span aria-hidden="true">{option.emoji}</span>
             </button>
           );
         })}
       </div>
-      <p className="min-h-5 text-center text-sm text-muted-foreground">
-        {options.find((option) => option.value === selected)?.label ?? ""}
+      <p
+        className={cn(
+          "min-h-5 text-center text-sm transition-opacity duration-500",
+          selectedLabel ? "text-foreground opacity-100" : "opacity-0",
+        )}
+      >
+        {selectedLabel ?? "—"}
       </p>
     </div>
   );
