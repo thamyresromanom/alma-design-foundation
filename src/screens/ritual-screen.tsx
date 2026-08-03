@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { ChevronLeft } from "lucide-react";
 import { ScreenContainer } from "@/components/alma/screen-container";
 import {
   BodyText,
@@ -11,6 +12,7 @@ import {
   TextArea,
   defaultMoodOptions,
 } from "@/components/alma";
+import { SecondaryButton } from "@/components/alma/button";
 import { cn } from "@/lib/utils";
 
 const bodyOptions = ["Leve", "Tenso", "Cansado", "Sem energia", "Outro"];
@@ -82,8 +84,47 @@ function OptionList({
   );
 }
 
+function ExitDialog({
+  onStay,
+  onLeave,
+}: {
+  onStay: () => void;
+  onLeave: () => void;
+}) {
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ritual-exit-title"
+      className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-foreground/20 px-5 pb-8 backdrop-blur-[2px] sm:items-center sm:pb-0"
+    >
+      <div className="animate-modal-in w-full max-w-[360px] rounded-card bg-background p-7 shadow-lifted">
+        <h2
+          id="ritual-exit-title"
+          className="text-lg font-medium tracking-[-0.02em] text-warm"
+        >
+          Voltar para a Home?
+        </h2>
+        <BodyText className="mt-3">
+          Tudo bem se este não for o momento certo. A ALMA estará aqui quando a Senhora
+          desejar voltar.
+        </BodyText>
+        <div className="mt-8 flex flex-col gap-3">
+          <PrimaryButton block onClick={onStay}>
+            Continuar Ritual
+          </PrimaryButton>
+          <SecondaryButton block onClick={onLeave}>
+            Voltar para a Home
+          </SecondaryButton>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function RitualScreen() {
   const navigate = useNavigate();
+  const [confirmExit, setConfirmExit] = useState(false);
   const [step, setStep] = useState(1);
   const [mood, setMood] = useState<string | undefined>(undefined);
   const [body, setBody] = useState<string | undefined>(undefined);
@@ -94,6 +135,16 @@ export function RitualScreen() {
 
   return (
     <ScreenContainer className="px-base pt-0 pb-8">
+      <button
+        type="button"
+        onClick={() => setConfirmExit(true)}
+        aria-label="Voltar para a Home"
+        className="absolute top-4 left-3 z-20 inline-flex items-center gap-1 rounded-xl px-3 py-2 text-sm text-muted-foreground/80 transition-opacity duration-200 outline-none hover:opacity-70 focus-visible:ring-2 focus-visible:ring-ring/40"
+      >
+        <ChevronLeft className="size-[18px]" strokeWidth={1.5} />
+        Ritual
+      </button>
+
       {step === 1 && (
         <Step stepKey={1}>
           <div className="flex flex-col items-center gap-6 text-center">
@@ -230,6 +281,13 @@ export function RitualScreen() {
             Voltar para Hoje
           </PrimaryButton>
         </Step>
+      )}
+
+      {confirmExit && (
+        <ExitDialog
+          onStay={() => setConfirmExit(false)}
+          onLeave={() => navigate({ to: "/" })}
+        />
       )}
     </ScreenContainer>
   );

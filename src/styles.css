@@ -25,6 +25,7 @@
   --color-support: var(--support);
   --color-support-foreground: var(--foreground);
   --color-highlight: var(--highlight);
+  --color-warm: var(--warm);
   --color-highlight-foreground: var(--foreground);
   --color-accent: var(--background-secondary);
   --color-accent-foreground: var(--foreground);
@@ -50,6 +51,8 @@
 
   --animate-breathe: breathe 7s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-ritual-in: ritual-in 1.1s cubic-bezier(0.32, 0.72, 0, 1) both;
+  --animate-fade-in: alma-fade-in 0.45s ease both;
+  --animate-modal-in: alma-modal-in 0.5s cubic-bezier(0.32, 0.72, 0, 1) both;
 
 
   --spacing-base: var(--space-base);
@@ -72,6 +75,8 @@
   --primary-foreground: oklch(1 0 89.9);
   --support: oklch(0.855 0.03 132.6);
   --highlight: oklch(0.827 0.047 76.8);
+  /* Marrom quente — presença (títulos e acolhimento). */
+  --warm: oklch(0.52 0.045 62);
   --border: oklch(0.918 0.01 72.7);
   --success: oklch(0.727 0.076 145.9);
   --warning: oklch(0.783 0.097 81.1);
@@ -94,6 +99,26 @@
 }
 
 /* Entrada lenta de cada passo do ritual. */
+@keyframes alma-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes alma-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes ritual-in {
   from {
     opacity: 0;

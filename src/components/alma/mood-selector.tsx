@@ -1,15 +1,20 @@
-import { useState } from "react";
+import { useState, type ComponentType } from "react";
+import { CloudRain, Cloud, Minus, Sun, Feather } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export type MoodOption = { value: string; label: string; emoji: string };
+export type MoodOption = {
+  value: string;
+  label: string;
+  icon: ComponentType<{ className?: string; strokeWidth?: number }>;
+};
 
-/** Escala emocional do ALMA — acolhedora, sem julgamento. */
+/** Escala emocional do ALMA — ícones minimalistas, sem julgamento. */
 export const defaultMoodOptions: MoodOption[] = [
-  { value: "1", label: "Muito difícil", emoji: "😔" },
-  { value: "2", label: "Um pouco difícil", emoji: "😕" },
-  { value: "3", label: "Neutra", emoji: "😐" },
-  { value: "4", label: "Bem", emoji: "🙂" },
-  { value: "5", label: "Leve", emoji: "😄" },
+  { value: "1", label: "Muito difícil", icon: CloudRain },
+  { value: "2", label: "Um pouco difícil", icon: Cloud },
+  { value: "3", label: "Neutra", icon: Minus },
+  { value: "4", label: "Bem", icon: Sun },
+  { value: "5", label: "Leve", icon: Feather },
 ];
 
 export type MoodSelectorProps = {
@@ -27,7 +32,7 @@ export function MoodSelector({
   defaultValue,
   onChange,
   className,
-  "aria-label": ariaLabel = "Como a Senhora chega hoje?",
+  "aria-label": ariaLabel = "Como a Senhora está hoje?",
 }: MoodSelectorProps) {
   const [internal, setInternal] = useState<string | undefined>(defaultValue);
   const selected = value ?? internal;
@@ -43,11 +48,12 @@ export function MoodSelector({
     <div
       role="radiogroup"
       aria-label={ariaLabel}
-      className={cn("flex flex-col gap-4", className)}
+      className={cn("flex flex-col gap-5", className)}
     >
       <div className="flex items-center justify-between gap-1">
         {options.map((option) => {
           const isSelected = selected === option.value;
+          const Icon = option.icon;
           return (
             <button
               key={option.value}
@@ -57,13 +63,19 @@ export function MoodSelector({
               aria-label={option.label}
               onClick={() => select(option.value)}
               className={cn(
-                "flex size-[58px] items-center justify-center rounded-full text-[26px] leading-none transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                "flex size-[58px] items-center justify-center rounded-full border transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                 isSelected
-                  ? "scale-110 bg-primary/18 opacity-100"
-                  : "scale-100 bg-surface/70 opacity-55 hover:opacity-80",
+                  ? "scale-[1.08] border-primary/30 bg-primary/12 text-primary shadow-soft"
+                  : "scale-100 border-transparent bg-surface/70 text-muted-foreground/60 hover:text-muted-foreground",
               )}
             >
-              <span aria-hidden="true">{option.emoji}</span>
+              <Icon
+                className={cn(
+                  "transition-all duration-500",
+                  isSelected ? "size-[23px]" : "size-[21px]",
+                )}
+                strokeWidth={isSelected ? 1.6 : 1.3}
+              />
             </button>
           );
         })}
@@ -71,7 +83,7 @@ export function MoodSelector({
       <p
         className={cn(
           "min-h-5 text-center text-sm transition-opacity duration-500",
-          selectedLabel ? "text-foreground opacity-100" : "opacity-0",
+          selectedLabel ? "text-muted-foreground opacity-100" : "opacity-0",
         )}
       >
         {selectedLabel ?? "—"}
