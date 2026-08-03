@@ -20,7 +20,7 @@ function greeting(date = new Date()) {
 }
 
 export function HomeScreen() {
-  const [ritualDone, setRitualDone] = useState(false);
+  const [ritualDone] = useState(false);
 
   return (
     <ScreenContainer className="pt-12" bottomBar={<BottomNavigation />}>
