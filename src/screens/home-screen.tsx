@@ -20,7 +20,7 @@ function greeting(date = new Date()) {
 }
 
 export function HomeScreen() {
-  const [ritualDone, setRitualDone] = useState(false);
+  const [ritualDone] = useState(false);
 
   return (
     <ScreenContainer className="pt-12" bottomBar={<BottomNavigation />}>
@@ -52,13 +52,16 @@ export function HomeScreen() {
             </BodyText>
           </div>
           <PrimaryButton
+            asChild
             block
             size="lg"
-            onClick={() => setRitualDone((done) => !done)}
             className={ritualDone ? "mt-8" : "mt-8 animate-breathe"}
           >
-            {ritualDone ? "✓ Ritual concluído" : "Cuidar de mim"}
+            <Link to="/ritual">
+              {ritualDone ? "✓ Ritual concluído" : "Cuidar de mim"}
+            </Link>
           </PrimaryButton>
+
         </Card>
       </Section>
 
