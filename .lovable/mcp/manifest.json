@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "sdk_version": "0.26.1",
+  "path": "/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "alma-design-foundation",
+      "version": "0.1.0",
+      "title": "ALMA Design Foundation"
+    },
+    "tools": [
+      {
+        "name": "get_design_tokens",
+        "title": "Get design tokens",
+        "description": "Return the ALMA design tokens (colors, spacing, radius, typography, shadows, motion). Optionally filter to a single group.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "group": {
+              "description": "Optional token group to return. Omit to return all groups.",
+              "type": "string",
+              "enum": [
+                "colors",
+                "spacing",
+                "radius",
+                "typography",
+                "shadows",
+                "motion"
+              ]
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_components",
+        "title": "List design system components",
+        "description": "List the ALMA design system components with their import paths and usage notes.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
