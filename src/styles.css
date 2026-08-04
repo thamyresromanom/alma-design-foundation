@@ -75,8 +75,8 @@
   --primary-foreground: oklch(1 0 89.9);
   --support: oklch(0.855 0.03 132.6);
   --highlight: oklch(0.827 0.047 76.8);
-  /* Marrom quente — presença (títulos e acolhimento). */
-  --warm: oklch(0.52 0.045 62);
+  /* Marrom profundo — presença (títulos e acolhimento). */
+  --warm: oklch(0.408 0.052 55);
   --border: oklch(0.918 0.01 72.7);
   --success: oklch(0.727 0.076 145.9);
   --warning: oklch(0.783 0.097 81.1);
