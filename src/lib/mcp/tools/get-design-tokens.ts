@@ -13,6 +13,7 @@ export default defineTool({
       .optional()
       .describe("Optional token group to return. Omit to return all groups."),
   },
+  outputSchema: { tokens: z.record(z.string(), z.unknown()) },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ group }) => {
     const payload = group ? { [group]: tokens[group] } : tokens;
