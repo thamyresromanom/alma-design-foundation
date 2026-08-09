@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AlmaRouteImport } from './routes/alma'
 import { Route as DesignSystemRouteImport } from './routes/design-system'
 import { Route as DiarioRouteImport } from './routes/diario'
 import { Route as McpRouteImport } from './routes/mcp'
@@ -22,6 +23,11 @@ import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlmaRoute = AlmaRouteImport.update({
+  id: '/alma',
+  path: '/alma',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DesignSystemRoute = DesignSystemRouteImport.update({
@@ -70,6 +76,7 @@ const Char91DotmcpChar93InvokeToolToolRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/alma': typeof AlmaRoute
   '/design-system': typeof DesignSystemRoute
   '/diario': typeof DiarioRoute
   '/mcp': typeof McpRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/alma': typeof AlmaRoute
   '/design-system': typeof DesignSystemRoute
   '/diario': typeof DiarioRoute
   '/mcp': typeof McpRoute
@@ -93,6 +101,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/alma': typeof AlmaRoute
   '/design-system': typeof DesignSystemRoute
   '/diario': typeof DiarioRoute
   '/mcp': typeof McpRoute
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/alma'
     | '/design-system'
     | '/diario'
     | '/mcp'
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/alma'
     | '/design-system'
     | '/diario'
     | '/mcp'
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/alma'
     | '/design-system'
     | '/diario'
     | '/mcp'
@@ -140,6 +152,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AlmaRoute: typeof AlmaRoute
   DesignSystemRoute: typeof DesignSystemRoute
   DiarioRoute: typeof DiarioRoute
   McpRoute: typeof McpRoute
@@ -157,6 +170,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alma': {
+      id: '/alma'
+      path: '/alma'
+      fullPath: '/alma'
+      preLoaderRoute: typeof AlmaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/design-system': {
@@ -220,6 +240,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AlmaRoute: AlmaRoute,
   DesignSystemRoute: DesignSystemRoute,
   DiarioRoute: DiarioRoute,
   McpRoute: McpRoute,
